@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Aether Quest is a spatial file manager for Meta Quest, with local file management, network storage, encrypted vaults and optional AI tools.">
+  <title>Aether Quest | Spatial File Manager for Meta Quest</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 16px/1.65 system-ui, -apple-system, Segoe UI, sans-serif;
+      background: #0c1420;
+      color: #eaf2f5;
+    }
+    a { color: inherit; }
+    header {
+      border-bottom: 1px solid #29414b;
+      background: #101e2b;
+    }
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: .02em;
+    }
+    .brand span { color: #62e3ce; }
+    nav .links {
+      display: flex;
+      gap: 20px;
+      font-size: .94rem;
+    }
+    nav .links a {
+      text-decoration: none;
+      color: #c3d7dc;
+    }
+    nav .links a:hover { color: #62e3ce; }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    .hero {
+      padding: 94px 0 82px;
+      max-width: 850px;
+    }
+    .eyebrow {
+      color: #62e3ce;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .82rem;
+      font-weight: 750;
+    }
+    .hero h1 {
+      font-size: clamp(2.7rem, 7vw, 5.4rem);
+      line-height: 1.08;
+      letter-spacing: -.05em;
+      margin: 18px 0;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #62e3ce;
+    }
+    .hero p {
+      font-size: 1.18rem;
+      color: #c3d7dc;
+      max-width: 670px;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .btn {
+      padding: 12px 20px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid #5adbc6;
+    }
+    .primary {
+      background: #62e3ce;
+      color: #09252b;
+    }
+    .secondary { color: #9cf5e6; }
+    .note {
+      color: #a9c1c9;
+      font-size: .87rem;
+      margin-top: 18px;
+    }
+    section {
+      padding: 55px 0;
+      border-top: 1px solid #29414b;
+    }
+    h2 {
+      font-size: clamp(1.65rem, 4vw, 2.4rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+    section > p {
+      color: #b9cbd2;
+      max-width: 740px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .card {
+      padding: 25px;
+      border-radius: 14px;
+      border: 1px solid #2b4952;
+      background: #142632;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      color: #a7f4e7;
+    }
+    .card p {
+      margin: 0;
+      color: #c5d4d8;
+    }
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 30px;
+    }
+    .plan {
+      border: 1px solid #35535d;
+      border-radius: 15px;
+      padding: 28px;
+      background: #142632;
+    }
+    .plan.pro { border-color: #62e3ce; }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 30px;
+      background: #214b4a;
+      color: #a8fff0;
+      font-size: .8rem;
+    }
+    .plan h3 {
+      font-size: 1.5rem;
+      margin: 12px 0;
+    }
+    .plan ul {
+      padding-left: 20px;
+      color: #d1e0e3;
+    }
+    .plan li { margin: 7px 0; }
+    footer {
+      max-width: 1100px;
+      margin: auto;
+      padding: 32px 24px 55px;
+      border-top: 1px solid #29414b;
+      color: #a8bdc4;
+    }
+    footer a { color: #8eebda; }
+    footer .row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .grid, .plans { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+      nav .links { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">Aether <span>Quest</span></div>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#pro">Free &amp; Pro</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#support">Support</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Built for Meta Quest · Mixed Reality</div>
+      <h1>Your files.<br><em>Your space.</em></h1>
+      <p>Meet Aether Quest, a modern spatial file manager for Meta Quest. Organize local files, connect to network storage, and bring powerful file workflows into your mixed-reality workspace.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#features">Explore features</a>
+        <a class="btn secondary" href="#pro">Discover Pro</a>
+      </div>
+      <p class="note">Free core file management · Optional 14-day Pro trial · One-time Pro unlock</p>
+    </div>
+
+    <section id="features">
+      <div class="eyebrow">Designed for getting things done</div>
+      <h2>File management, without the clutter.</h2>
+      <p>From everyday file operations to advanced remote workflows, Aether Quest brings familiar tools into a spatial interface.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Local files</h3>
+          <p>Browse, search, copy, move, rename, share and organize your files. Preview images, videos and PDFs.</p>
+        </div>
+        <div class="card">
+          <h3>Spatial workspace</h3>
+          <p>Work with a three-panel mixed-reality workspace designed for Meta Quest.</p>
+        </div>
+        <div class="card">
+          <h3>Network storage</h3>
+          <p>Access SMB shares in the free version. Pro expands to multiple sources and advanced protocols.</p>
+        </div>
+        <div class="card">
+          <h3>Archives</h3>
+          <p>Create and extract standard ZIP files. Pro adds encrypted ZIP and additional archive formats.</p>
+        </div>
+        <div class="card">
+          <h3>Privacy &amp; security</h3>
+          <p>Optional encrypted vault and device security features help protect sensitive files and credentials.</p>
+        </div>
+        <div class="card">
+          <h3>Optional AI</h3>
+          <p>Pro supports user-configured AI providers or local AI services. AI features are off by default.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pro">
+      <div class="eyebrow">Choose your workflow</div>
+      <h2>Useful for everyone. More power when you need it.</h2>
+      <div class="plans">
+        <div class="plan">
+          <span class="tag">Included</span>
+          <h3>Aether Quest Free</h3>
+          <ul>
+            <li>Complete local file operations</li>
+            <li>Search, previews and organization</li>
+            <li>Standard ZIP creation and extraction</li>
+            <li>One SMB network source</li>
+            <li>Multilingual interface</li>
+          </ul>
+        </div>
+        <div class="plan pro">
+          <span class="tag">One-time unlock</span>
+          <h3>Aether Quest Pro</h3>
+          <ul>
+            <li>Unlimited remote sources</li>
+            <li>SFTP, FTP/FTPS, WebDAV, S3 and Google Drive</li>
+            <li>Split-view file management</li>
+            <li>Advanced archives and AES-256 vault</li>
+            <li>Wi-Fi / WebDAV sharing server</li>
+            <li>Additional themes and optional AI tools</li>
+          </ul>
+          <p><strong>Try Pro free for 14 days.</strong> Unlock permanently with a one-time in-app purchase. No subscription required.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="eyebrow">Privacy by design</div>
+      <h2>Stay in control of your data.</h2>
+      <p>Local file operations are designed to run on your device. Remote storage and optional AI features connect only to services you choose to configure. Read the policy for details about data handling, purchases and third-party services.</p>
+      <div class="buttons">
+        <a class="btn secondary" href="./PrivacyPolicyAether.html">Read Privacy Policy</a>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="eyebrow">Need help?</div>
+      <h2>Support &amp; Contact</h2>
+      <p>For technical support, bug reports, purchase inquiries, or privacy questions, contact us directly by email.</p>
+      <div class="buttons">
+        <a class="btn secondary" href="mailto:aether.dansr@gmail.com">aether.dansr@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Aether Quest</strong>
+    <p>Published by DansR. Contact: <a href="mailto:aether.dansr@gmail.com">aether.dansr@gmail.com</a></p>
+    <div class="row">
+      <a href="./PrivacyPolicyAether.html">Privacy Policy</a>
+      <a href="mailto:aether.dansr@gmail.com">Support</a>
+      <span>© 2026 DansR</span>
+    </div>
+  </footer>
+</body>
+</html>
